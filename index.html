@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gayatri Bammidi — Business Analyst, Supply Chain & Logistics, Marketing Analytics Professional based in Gurugram." />
+  <title>Gayatri Bammidi · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ──────────────────────────────────────────────────── */
+    :root {
+      --ink:      #0f1117;
+      --ink2:     #3a3d4a;
+      --ink3:     #6b6f7e;
+      --cream:    #faf8f4;
+      --white:    #ffffff;
+      --accent:   #1b4f8a;
+      --accent2:  #e8403a;
+      --gold:     #c9922a;
+      --line:     #e4e1da;
+      --card-bg:  #f4f2ee;
+
+      --f-display: 'DM Serif Display', Georgia, serif;
+      --f-body:    'DM Sans', system-ui, sans-serif;
+
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 24px;
+
+      --shadow-sm: 0 2px 8px rgba(15,17,23,.07);
+      --shadow-md: 0 6px 24px rgba(15,17,23,.10);
+      --shadow-lg: 0 16px 48px rgba(15,17,23,.14);
+    }
+
+    /* ── RESET ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--f-body);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+
+    /* ── UTILITY ─────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: var(--card-bg);
+      color: var(--accent);
+      border: 1px solid var(--line);
+    }
+    .tag.accent  { background: var(--accent);  color: #fff; border-color: transparent; }
+    .tag.green   { background: #0d4f2c;         color: #fff; border-color: transparent; }
+    .tag.brown   { background: #5c1a00;         color: #fff; border-color: transparent; }
+    .tag.navy    { background: var(--ink);      color: #fff; border-color: transparent; }
+    .tag.gold    { background: var(--gold);     color: #fff; border-color: transparent; }
+
+    /* ── NAV ─────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,248,244,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--f-display);
+      font-size: 1.2rem;
+      color: var(--accent);
+      letter-spacing: -.01em;
+    }
+    .nav-links {
+      display: flex; gap: 32px;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--ink2);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-size: .82rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 100px;
+      background: var(--accent);
+      color: #fff;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: #163f70; transform: translateY(-1px); }
+
+    /* ── HERO ────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 64px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 70% 50%, rgba(27,79,138,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,146,42,.06) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 1; padding: 80px 0 80px 32px; max-width: 580px; }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 32px; height: 2px; background: var(--accent);
+    }
+    h1 {
+      font-family: var(--f-display);
+      font-size: clamp(3rem, 5vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    h1 em { color: var(--accent); font-style: italic; }
+    .hero-tagline {
+      font-size: 1.15rem;
+      color: var(--ink2);
+      font-weight: 300;
+      margin-bottom: 28px;
+      max-width: 440px;
+      line-height: 1.7;
+    }
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 40px;
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 100px;
+      background: var(--accent); color: #fff;
+      font-size: .92rem; font-weight: 600;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 18px rgba(27,79,138,.25);
+    }
+    .btn-primary:hover { background: #163f70; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(27,79,138,.32); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 100px;
+      border: 1.5px solid var(--ink); color: var(--ink);
+      font-size: .92rem; font-weight: 500;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+
+    /* hero visual panel */
+    .hero-visual {
+      position: relative; z-index: 1;
+      height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-card-stack { position: relative; width: 340px; height: 420px; }
+    .hcard {
+      position: absolute;
+      border-radius: var(--r-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .hcard-main {
+      top: 0; left: 0; right: 0;
+      background: var(--white);
+      z-index: 3;
+      animation: float 5s ease-in-out infinite;
+    }
+    .hcard-back1 {
+      top: 20px; left: -18px; right: 18px; bottom: -24px;
+      background: rgba(27,79,138,.12);
+      z-index: 2;
+      transform: rotate(-3deg);
+    }
+    .hcard-back2 {
+      top: 36px; left: 18px; right: -18px; bottom: -40px;
+      background: rgba(201,146,42,.12);
+      z-index: 1;
+      transform: rotate(2.5deg);
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+    .hcard-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, #2e75b6 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-display); font-size: 1.6rem; color: #fff;
+      margin-bottom: 16px;
+    }
+    .hcard-name { font-family: var(--f-display); font-size: 1.3rem; margin-bottom: 4px; }
+    .hcard-role { font-size: .82rem; color: var(--ink3); margin-bottom: 18px; }
+    .hcard-stats {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px; border-top: 1px solid var(--line); padding-top: 18px;
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: var(--f-display); font-size: 1.5rem; color: var(--accent); }
+    .stat-lbl { font-size: .68rem; color: var(--ink3); text-transform: uppercase; letter-spacing: .06em; }
+
+    /* floating badges */
+    .badge {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--r-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-md);
+      font-size: .78rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+      white-space: nowrap;
+      z-index: 10;
+      animation: float 5s ease-in-out infinite;
+    }
+    .badge-1 { top: 30px; right: -20px; animation-delay: 1s; }
+    .badge-2 { bottom: 60px; left: -30px; animation-delay: 2.5s; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-green  { background: #22c55e; }
+    .dot-orange { background: var(--gold); }
+
+    /* ── STATS BAR ───────────────────────────────────────────────── */
+    #stats {
+      background: var(--ink);
+      padding: 36px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-block {
+      text-align: center;
+      padding: 12px 20px;
+      border-right: 1px solid rgba(255,255,255,.1);
+    }
+    .stat-block:last-child { border-right: none; }
+    .stat-big {
+      font-family: var(--f-display);
+      font-size: 2.6rem;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-big span { color: var(--gold); }
+    .stat-desc { font-size: .8rem; color: rgba(255,255,255,.55); font-weight: 400; }
+
+    /* ── SECTIONS COMMON ─────────────────────────────────────────── */
+    section { padding: 96px 0; }
+    .section-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--line);
+      max-width: 60px;
+    }
+    h2 {
+      font-family: var(--f-display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -.025em;
+      margin-bottom: 16px;
+    }
+    .section-intro {
+      font-size: 1.05rem; color: var(--ink2);
+      max-width: 560px; font-weight: 300; line-height: 1.75;
+      margin-bottom: 56px;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────────────────── */
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: start;
+    }
+    .about-text p {
+      color: var(--ink2); font-size: .97rem; line-height: 1.8;
+      margin-bottom: 18px;
+    }
+    .about-text p strong { color: var(--ink); font-weight: 600; }
+    .about-highlights {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .highlight-card {
+      background: var(--white);
+      border-radius: var(--r-md);
+      padding: 20px 24px;
+      border: 1px solid var(--line);
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .highlight-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .hl-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .hl-title { font-weight: 600; font-size: .92rem; margin-bottom: 3px; }
+    .hl-sub   { font-size: .82rem; color: var(--ink3); }
+
+    /* ── EXPERTISE ───────────────────────────────────────────────── */
+    #expertise { background: var(--ink); }
+    #expertise h2 { color: var(--white); }
+    #expertise .section-label { color: var(--gold); }
+    #expertise .section-label::after { background: rgba(255,255,255,.15); }
+    #expertise .section-intro { color: rgba(255,255,255,.6); }
+
+    .domains-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .domain-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--r-lg);
+      padding: 32px 28px;
+      transition: background .2s, transform .2s, border-color .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .domain-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+    }
+    .domain-card.blue::before   { background: var(--accent); }
+    .domain-card.green::before  { background: #22c55e; }
+    .domain-card.orange::before { background: var(--gold); }
+    .domain-card:hover {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.18);
+      transform: translateY(-4px);
+    }
+    .domain-icon {
+      font-size: 2rem; margin-bottom: 18px;
+    }
+    .domain-title {
+      font-family: var(--f-display);
+      font-size: 1.3rem; color: var(--white);
+      margin-bottom: 10px;
+    }
+    .domain-desc {
+      font-size: .87rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .domain-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .domain-tag {
+      font-size: .7rem; font-weight: 600;
+      padding: 4px 9px; border-radius: 100px;
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    /* ── EXPERIENCE TIMELINE ─────────────────────────────────────── */
+    #experience .exp-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .exp-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--line);
+      padding: 30px 28px;
+      transition: box-shadow .25s, transform .2s;
+      position: relative;
+    }
+    .exp-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .exp-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .exp-header { margin-bottom: 18px; }
+    .exp-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; padding: 4px 10px;
+      border-radius: 100px; margin-bottom: 12px;
+    }
+    .exp-badge.current { background: rgba(27,79,138,.1); color: var(--accent); }
+    .exp-badge.past    { background: var(--card-bg); color: var(--ink3); }
+    .exp-company { font-family: var(--f-display); font-size: 1.25rem; margin-bottom: 4px; }
+    .exp-role    { font-size: .9rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+    .exp-dates   { font-size: .8rem; color: var(--ink3); }
+    .exp-bullets { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+    .exp-bullet {
+      display: flex; gap: 10px;
+      font-size: .87rem; color: var(--ink2); line-height: 1.6;
+    }
+    .exp-bullet::before {
+      content: '▸'; color: var(--accent);
+      font-size: .75rem; flex-shrink: 0; margin-top: 3px;
+    }
+    .exp-bullet strong { color: var(--ink); font-weight: 600; }
+    .exp-award {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .78rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 100px;
+      background: rgba(201,146,42,.1); color: var(--gold);
+      margin-top: 14px;
+    }
+
+    /* ── PROJECTS ────────────────────────────────────────────────── */
+    #projects { background: var(--card-bg); }
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .proj-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: box-shadow .25s, transform .2s;
+    }
+    .proj-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-5px); }
+    .proj-top {
+      padding: 28px 28px 0;
+    }
+    .proj-stripe {
+      height: 5px; margin: 0 -28px 24px;
+      border-radius: 0;
+    }
+    .proj-icon {
+      width: 50px; height: 50px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 16px;
+    }
+    .proj-title { font-family: var(--f-display); font-size: 1.15rem; margin-bottom: 8px; line-height: 1.3; }
+    .proj-period { font-size: .77rem; color: var(--ink3); margin-bottom: 14px; }
+    .proj-desc {
+      font-size: .87rem; color: var(--ink2);
+      line-height: 1.72; margin-bottom: 20px;
+    }
+    .proj-metrics {
+      display: flex; gap: 12px;
+      padding: 16px 28px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--line);
+    }
+    .metric {
+      text-align: center; flex: 1;
+    }
+    .metric-num { font-family: var(--f-display); font-size: 1.25rem; }
+    .metric-lbl { font-size: .67rem; color: var(--ink3); text-transform: uppercase; letter-spacing: .06em; }
+    .proj-tools {
+      padding: 14px 28px;
+      display: flex; flex-wrap: wrap; gap: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .tool-chip {
+      font-size: .68rem; font-weight: 600;
+      padding: 3px 8px; border-radius: 6px;
+      background: var(--card-bg); color: var(--ink2);
+      border: 1px solid var(--line);
+    }
+
+    /* ── SKILLS ──────────────────────────────────────────────────── */
+    #skills .skills-layout {
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: 56px; align-items: start;
+    }
+    .skill-category { margin-bottom: 32px; }
+    .skill-cat-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--ink3);
+      margin-bottom: 12px;
+    }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-chip {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: .82rem; font-weight: 500;
+      border: 1.5px solid var(--line);
+      color: var(--ink2);
+      transition: background .15s, color .15s, border-color .15s, transform .15s;
+      cursor: default;
+    }
+    .skill-chip:hover {
+      background: var(--accent); color: #fff;
+      border-color: var(--accent); transform: translateY(-2px);
+    }
+    .skill-chip.core {
+      background: var(--accent); color: #fff;
+      border-color: var(--accent); font-weight: 600;
+    }
+    .cert-list { display: flex; flex-direction: column; gap: 14px; }
+    .cert-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--r-md); padding: 16px 20px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .cert-item:hover { box-shadow: var(--shadow-sm); transform: translateX(4px); }
+    .cert-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .cert-name { font-size: .9rem; font-weight: 600; }
+    .cert-issuer { font-size: .77rem; color: var(--ink3); }
+
+    /* ── CONTACT ─────────────────────────────────────────────────── */
+    #contact {
+      background: var(--ink);
+      position: relative; overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(27,79,138,.35) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #contact h2 { color: var(--white); }
+    #contact .section-label { color: var(--gold); }
+    #contact .section-label::after { background: rgba(255,255,255,.15); }
+    #contact .section-intro { color: rgba(255,255,255,.55); }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: start;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-label { font-size: .75rem; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .08em; }
+    .contact-val   { color: rgba(255,255,255,.9); font-size: .95rem; font-weight: 500; }
+    .contact-val a {
+      color: rgba(255,255,255,.9);
+      transition: color .2s;
+    }
+    .contact-val a:hover { color: var(--gold); }
+
+    .resume-box {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--r-lg);
+      padding: 32px;
+    }
+    .resume-box h3 {
+      font-family: var(--f-display);
+      color: var(--white); font-size: 1.3rem; margin-bottom: 8px;
+    }
+    .resume-box p {
+      color: rgba(255,255,255,.5);
+      font-size: .87rem; margin-bottom: 24px; line-height: 1.7;
+    }
+    .resume-options { display: flex; flex-direction: column; gap: 10px; }
+    .resume-opt {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--r-md);
+      padding: 12px 16px;
+      transition: background .2s, border-color .2s;
+      cursor: default;
+    }
+    .resume-opt:hover { background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.2); }
+    .ro-label { font-size: .85rem; font-weight: 500; color: rgba(255,255,255,.85); }
+    .ro-arrow { color: var(--gold); font-size: .9rem; }
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    footer {
+      background: #080b12;
+      padding: 28px 0;
+      text-align: center;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-name {
+      font-family: var(--f-display);
+      color: rgba(255,255,255,.4);
+      font-size: .9rem;
+    }
+    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.25); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: .78rem; color: rgba(255,255,255,.35);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,.7); }
+
+    /* ── SCROLL ANIMATIONS ───────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ── MOBILE ──────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; padding: 100px 0 60px; }
+      .hero-visual { display: none; }
+      .hero-content { padding: 0 32px 60px; max-width: 100%; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      #about .about-grid { grid-template-columns: 1fr; }
+      .domains-grid  { grid-template-columns: 1fr; }
+      #experience .exp-grid { grid-template-columns: 1fr; }
+      .exp-card.featured { grid-column: auto; grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      #skills .skills-layout { grid-template-columns: 1fr; }
+      .contact-grid  { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .footer-inner { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">Gayatri Bammidi</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="mailto:gaayathrebammidi10@gmail.com" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content container">
+    <div class="hero-eyebrow">Available for Opportunities</div>
+    <h1>Analytics<br><em>meets</em><br>Operations</h1>
+    <p class="hero-tagline">
+      Business Analyst · Supply Chain Officer · Marketing Analytics — with 3+ years turning complex data into decisions that move organizations forward.
+    </p>
+    <div class="hero-pills">
+      <span class="tag accent">Power BI</span>
+      <span class="tag">SQL</span>
+      <span class="tag">Python</span>
+      <span class="tag">SAP ERP</span>
+      <span class="tag">HubSpot CRM</span>
+      <span class="tag">Alteryx</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <span>Get In Touch</span>
+        <span>→</span>
+      </a>
+      <a href="#experience" class="btn-outline">
+        <span>View My Work</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hcard hcard-back2"></div>
+      <div class="hcard hcard-back1"></div>
+      <div class="hcard hcard-main">
+        <div class="hcard-avatar">G</div>
+        <div class="hcard-name">Gayatri Bammidi</div>
+        <div class="hcard-role">Operations & Analytics Professional</div>
+        <div class="hcard-stats">
+          <div class="stat-item">
+            <div class="stat-num">3+</div>
+            <div class="stat-lbl">Years Exp.</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">700+</div>
+            <div class="stat-lbl">Branches</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">40%</div>
+            <div class="stat-lbl">Efficiency ↑</div>
+          </div>
+        </div>
+      </div>
+      <div class="badge badge-1">
+        <span class="badge-dot dot-green"></span>
+        Open to Roles
+      </div>
+      <div class="badge badge-2">
+        <span class="badge-dot dot-orange"></span>
+        MBA · CGPA 8.8
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-block reveal">
+        <div class="stat-big">30<span>%</span></div>
+        <div class="stat-desc">Improvement in Reporting Accuracy</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-1">
+        <div class="stat-big">40<span>%</span></div>
+        <div class="stat-desc">Reduction in Manual Effort</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-2">
+        <div class="stat-big">700<span>+</span></div>
+        <div class="stat-desc">Branches Integrated via CRM Project</div>
+      </div>
+      <div class="stat-block reveal reveal-delay-3">
+        <div class="stat-big">8.8<span></span></div>
+        <div class="stat-desc">MBA CGPA · IBMR Business School</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">Who I Am</p>
+    <h2>A professional who speaks<br>data, operations & growth</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm <strong>Gayatri Bammidi</strong>, an Operations and Analytics professional based in <strong>Gurugram, Haryana</strong>. I hold an MBA in Operations & Human Resources from IBMR Business School (CGPA 8.8) and a B.Sc. in Agribusiness Management (CGPA 8.9).</p>
+        <p>My work sits at the intersection of <strong>business analysis, supply chain management, and marketing analytics</strong>. I don't just build dashboards — I build the kind of data infrastructure that changes how organisations make decisions.</p>
+        <p>Currently at <strong>Transport Corporation of India</strong>, I lead data initiatives across Pan-India operations — from CRM integration across 700+ branches to logistics KPI dashboards trusted by senior leadership. Before that, I worked independently as a data analyst, developing a consulting mindset around ambiguous problems and data-sparse environments.</p>
+        <p>I'm driven by the challenge of finding the insight that unlocks the next level of performance — whether in a supply chain, a marketing funnel, or a business process waiting to be redesigned.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card reveal reveal-delay-1">
+          <div class="hl-icon" style="background:rgba(27,79,138,.1)">📊</div>
+          <div>
+            <div class="hl-title">Data-Driven Analyst</div>
+            <div class="hl-sub">Power BI · SQL · Python · Alteryx · Tableau</div>
+          </div>
+        </div>
+        <div class="highlight-card reveal reveal-delay-2">
+          <div class="hl-icon" style="background:rgba(13,79,44,.1)">🚚</div>
+          <div>
+            <div class="hl-title">Supply Chain Professional</div>
+            <div class="hl-sub">SAP ERP · Route Optimisation · Vendor Management · 5S</div>
+          </div>
+        </div>
+        <div class="highlight-card reveal reveal-delay-3">
+          <div class="hl-icon" style="background:rgba(201,146,42,.1)">📣</div>
+          <div>
+            <div class="hl-title">Marketing Analytics</div>
+            <div class="hl-sub">HubSpot CRM · GTM · Campaign ROI · B2B Analytics</div>
+          </div>
+        </div>
+        <div class="highlight-card reveal reveal-delay-4">
+          <div class="hl-icon" style="background:rgba(232,64,58,.08)">🏆</div>
+          <div>
+            <div class="hl-title">Recognised Performer</div>
+            <div class="hl-sub">Best Employee Div.2 (2024) · Most Innovative (2021)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE DOMAINS -->
+<section id="expertise">
+  <div class="container">
+    <p class="section-label">What I Do</p>
+    <h2>Three domains. One professional.</h2>
+    <p class="section-intro">Each role I take on draws from all three areas — that's what makes me unusually effective across industries and functions.</p>
+    <div class="domains-grid">
+
+      <div class="domain-card blue reveal">
+        <div class="domain-icon">📈</div>
+        <div class="domain-title">Business Analysis</div>
+        <p class="domain-desc">Translating complex business requirements into structured data models, KPI frameworks, and dashboards. I bridge the gap between what stakeholders need and what data can deliver.</p>
+        <div class="domain-tags">
+          <span class="domain-tag">Requirements Gathering</span>
+          <span class="domain-tag">Process Redesign</span>
+          <span class="domain-tag">KPI Design</span>
+          <span class="domain-tag">Stakeholder Management</span>
+          <span class="domain-tag">Agile / Scrum</span>
+          <span class="domain-tag">Change Management</span>
+        </div>
+      </div>
+
+      <div class="domain-card green reveal reveal-delay-1">
+        <div class="domain-icon">🚚</div>
+        <div class="domain-title">Supply Chain & Logistics</div>
+        <p class="domain-desc">End-to-end logistics operations — from SLA management and route optimisation to vendor performance and warehouse auditing. I've managed operations across Pan-India networks.</p>
+        <div class="domain-tags">
+          <span class="domain-tag">End-to-End SCM</span>
+          <span class="domain-tag">SAP ERP</span>
+          <span class="domain-tag">Route Optimisation</span>
+          <span class="domain-tag">Vendor Management</span>
+          <span class="domain-tag">5S / Kaizen</span>
+          <span class="domain-tag">ICQA Audits</span>
+        </div>
+      </div>
+
+      <div class="domain-card orange reveal reveal-delay-2">
+        <div class="domain-icon">🎯</div>
+        <div class="domain-title">Marketing Analytics</div>
+        <p class="domain-desc">Building full-funnel B2B marketing attribution systems, CRM strategies, and campaign performance dashboards that connect marketing spend to measurable revenue outcomes.</p>
+        <div class="domain-tags">
+          <span class="domain-tag">HubSpot CRM</span>
+          <span class="domain-tag">Google Tag Manager</span>
+          <span class="domain-tag">Campaign ROI</span>
+          <span class="domain-tag">B2B Analytics</span>
+          <span class="domain-tag">Lead Attribution</span>
+          <span class="domain-tag">Segmentation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Work History</p>
+    <h2>Where I've made an impact</h2>
+    <p class="section-intro">Two companies. Every role chosen to push deeper expertise in operations, analytics, and commercial strategy.</p>
+
+    <div class="exp-grid">
+
+      <!-- TCI — featured -->
+      <div class="exp-card featured reveal">
+        <div>
+          <div class="exp-header">
+            <span class="exp-badge current">● Current Role</span>
+            <div class="exp-company">Transport Corporation of India Ltd.</div>
+            <div class="exp-role">Business Analyst & Logistics Officer</div>
+            <div class="exp-dates">May 2024 – Present · Gurugram, Haryana</div>
+          </div>
+          <div class="exp-bullets">
+            <div class="exp-bullet">Managed <strong>end-to-end Pan-India logistics operations</strong> — SLA adherence, on-time delivery, vendor coordination, and Key Account management at enterprise scale</div>
+            <div class="exp-bullet">Led <strong>CRM & Branch Data Integration</strong> across 700+ branches — standardised data, reduced inconsistencies by 35%, enabled real-time performance monitoring</div>
+            <div class="exp-bullet">Built <strong>Power BI dashboards</strong> tracking vehicle utilisation, cost per route, delivery variance, campaign ROI, and lead acquisition in one unified platform</div>
+          </div>
+          <div class="exp-award">🏆 Best Employee — Division Two (2024)</div>
+        </div>
+        <div>
+          <div class="exp-bullets" style="margin-top:0">
+            <div class="exp-bullet">Automated <strong>ETL and reporting workflows</strong> via Power Query and Alteryx — cut manual reporting effort by 30% and compressed monthly cycle from 5 days to 2</div>
+            <div class="exp-bullet">Conducted <strong>5S, 4M, and ICQA process audits</strong>; managed RFQ/bidding cycles with competitive cost benchmarking models</div>
+            <div class="exp-bullet">Executed <strong>B2B marketing campaigns</strong> and Google Business Listing optimisation across regional branches to drive digital brand growth</div>
+            <div class="exp-bullet">Collaborated with <strong>SAP ERP teams</strong> on digital transformation roadmaps and change management programmes across multiple divisions</div>
+          </div>
+          <div class="exp-award" style="margin-top:14px">🎯 Onboarding Project Lead (2023)</div>
+        </div>
+      </div>
+
+      <!-- Jobs Flash -->
+      <div class="exp-card reveal reveal-delay-1">
+        <div class="exp-header">
+          <span class="exp-badge past">Previous Role</span>
+          <div class="exp-company">Jobs Flash Consultancy</div>
+          <div class="exp-role">Data Analyst</div>
+          <div class="exp-dates">Aug 2023 – May 2024 · Gurugram, Haryana</div>
+        </div>
+        <div class="exp-bullets">
+          <div class="exp-bullet">Analysed <strong>end-to-end recruitment pipeline</strong> and client engagement data — improved sourcing efficiency by <strong>20%</strong> through targeted process redesign</div>
+          <div class="exp-bullet">Built <strong>Excel BI dashboards</strong> tracking campaign ROI, consultant KPIs, and job fulfilment rates — primary management reporting tool</div>
+          <div class="exp-bullet">Acted as an internal <strong>data consultant</strong>: structured ambiguous problems into models, automated reporting, and delivered strategic recommendations to leadership</div>
+        </div>
+      </div>
+
+      <!-- Verka -->
+      <div class="exp-card reveal reveal-delay-2">
+        <div class="exp-header">
+          <span class="exp-badge past">Previous Role</span>
+          <div class="exp-company">Verka Private Limited</div>
+          <div class="exp-role">Operations Associate</div>
+          <div class="exp-dates">Feb 2021 – Jul 2022 · Punjab</div>
+        </div>
+        <div class="exp-bullets">
+          <div class="exp-bullet">Managed <strong>high-volume order processing</strong>, inventory records, and dispatch coordination across warehouse, dispatch, and customer service teams</div>
+          <div class="exp-bullet">Resolved <strong>delivery exceptions and vendor discrepancies</strong>; maintained fulfilment accuracy across thousands of daily transactions</div>
+          <div class="exp-bullet">Designed and implemented a <strong>process improvement initiative</strong> — earned <strong>Most Innovative Employee of the Year (2021)</strong></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Featured Work</p>
+    <h2>Projects that delivered results</h2>
+    <p class="section-intro">Every project here created a measurable, lasting change in how the business operated or competed.</p>
+
+    <div class="projects-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <div class="proj-stripe" style="background:linear-gradient(90deg,#1b4f8a,#2e75b6)"></div>
+          <div class="proj-icon" style="background:rgba(27,79,138,.1)">🗄️</div>
+          <div class="proj-title">CRM Optimization & Branch Data Integration</div>
+          <div class="proj-period">Jan 2025 – Present</div>
+          <p class="proj-desc">Designed and delivered the end-to-end data architecture overhaul for a 700+ branch CRM system. Standardised field definitions, built automated ETL pipelines, and created a real-time unified dashboard that reduced monthly reporting cycles from 5 days to 2.</p>
+        </div>
+        <div class="proj-metrics">
+          <div class="metric">
+            <div class="metric-num" style="color:var(--accent)">35%</div>
+            <div class="metric-lbl">Less Inconsistencies</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num" style="color:var(--accent)">700+</div>
+            <div class="metric-lbl">Branches Integrated</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num" style="color:var(--accent)">5→2</div>
+            <div class="metric-lbl">Days Reporting Cycle</div>
+          </div>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">SQL</span>
+          <span class="tool-chip">SAP CRM</span>
+          <span class="tool-chip">Alteryx</span>
+          <span class="tool-chip">Excel Power Query</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal reveal-delay-1">
+        <div class="proj-top">
+          <div class="proj-stripe" style="background:linear-gradient(90deg,#6c3483,#884ea0)"></div>
+          <div class="proj-icon" style="background:rgba(108,52,131,.1)">📣</div>
+          <div class="proj-title">Digital Campaign Analytics & Tracking Enhancement</div>
+          <div class="proj-period">Jul 2024 – Jan 2025</div>
+          <p class="proj-desc">Integrated HubSpot CRM with Google Tag Manager to build a full-funnel B2B attribution system. Built automated Power BI and Tableau dashboards for campaign ROI, lead conversion, and audience engagement — directly informing quarterly strategy decisions.</p>
+        </div>
+        <div class="proj-metrics">
+          <div class="metric">
+            <div class="metric-num" style="color:#884ea0">30%</div>
+            <div class="metric-lbl">Tracking Accuracy ↑</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num" style="color:#884ea0">40%</div>
+            <div class="metric-lbl">Manual Effort ↓</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num" style="color:#884ea0">20%</div>
+            <div class="metric-lbl">Budget Reallocated</div>
+          </div>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">HubSpot CRM</span>
+          <span class="tool-chip">Google Tag Manager</span>
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">Tableau</span>
+          <span class="tool-chip">Python</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal reveal-delay-2">
+        <div class="proj-top">
+          <div class="proj-stripe" style="background:linear-gradient(90deg,#0d4f2c,#1e8449)"></div>
+          <div class="proj-icon" style="background:rgba(13,79,44,.1)">🗺️</div>
+          <div class="proj-title">Logistics KPI & Route Performance Dashboard</div>
+          <div class="proj-period">Jul 2024 – Present</div>
+          <p class="proj-desc">Built an end-to-end logistics performance dashboard tracking SLA compliance, vehicle utilisation, cost per route, and delivery variance in real-time. Analysis identified 3 high-cost route clusters — reallignment contributed to 8–10% reduction in per-delivery cost.</p>
+        </div>
+        <div class="proj-metrics">
+          <div class="metric">
+            <div class="metric-num" style="color:#1e8449">10%</div>
+            <div class="metric-lbl">Cost Reduction</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num" style="color:#1e8449">30%</div>
+            <div class="metric-lbl">Reporting Effort ↓</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num" style="color:#1e8449">Real-time</div>
+            <div class="metric-lbl">SLA Monitoring</div>
+          </div>
+        </div>
+        <div class="proj-tools">
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">SQL</span>
+          <span class="tool-chip">SAP ERP</span>
+          <span class="tool-chip">Excel</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Technical Arsenal</p>
+    <h2>Skills &amp; Certifications</h2>
+    <div class="skills-layout">
+      <div>
+        <div class="skill-category reveal">
+          <div class="skill-cat-label">Data Visualization</div>
+          <div class="skill-chips">
+            <span class="skill-chip core">Power BI</span>
+            <span class="skill-chip core">Tableau</span>
+            <span class="skill-chip">Excel (Advanced)</span>
+            <span class="skill-chip">Power Query</span>
+            <span class="skill-chip">Pivot Tables</span>
+          </div>
+        </div>
+        <div class="skill-category reveal reveal-delay-1">
+          <div class="skill-cat-label">Data & Automation</div>
+          <div class="skill-chips">
+            <span class="skill-chip core">SQL</span>
+            <span class="skill-chip core">Python</span>
+            <span class="skill-chip core">Alteryx</span>
+            <span class="skill-chip">Pandas &amp; NumPy</span>
+            <span class="skill-chip">VBA Macros</span>
+            <span class="skill-chip">ETL Design</span>
+          </div>
+        </div>
+        <div class="skill-category reveal reveal-delay-2">
+          <div class="skill-cat-label">CRM & ERP</div>
+          <div class="skill-chips">
+            <span class="skill-chip core">SAP CRM/ERP</span>
+            <span class="skill-chip core">HubSpot</span>
+            <span class="skill-chip">Zoho CRM</span>
+            <span class="skill-chip">Salesforce</span>
+            <span class="skill-chip">Google Tag Manager</span>
+          </div>
+        </div>
+        <div class="skill-category reveal reveal-delay-3">
+          <div class="skill-cat-label">Operations & SCM</div>
+          <div class="skill-chips">
+            <span class="skill-chip">5S / Kaizen</span>
+            <span class="skill-chip">Route Optimisation</span>
+            <span class="skill-chip">Vendor Management</span>
+            <span class="skill-chip">ICQA Audits</span>
+            <span class="skill-chip">Demand Forecasting</span>
+            <span class="skill-chip">RFQ / Tendering</span>
+          </div>
+        </div>
+        <div class="skill-category reveal reveal-delay-4">
+          <div class="skill-cat-label">Methodology</div>
+          <div class="skill-chips">
+            <span class="skill-chip">Agile / Scrum</span>
+            <span class="skill-chip">SDLC</span>
+            <span class="skill-chip">Process Mapping</span>
+            <span class="skill-chip">Change Management</span>
+            <span class="skill-chip">Requirements Elicitation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-list reveal">
+        <div class="cert-item">
+          <div class="cert-icon" style="background:rgba(27,79,138,.1)">📊</div>
+          <div>
+            <div class="cert-name">Power BI Office Master</div>
+            <div class="cert-issuer">Microsoft Certified · Oct 2025</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon" style="background:rgba(201,146,42,.1)">🏅</div>
+          <div>
+            <div class="cert-name">NSIC Certification</div>
+            <div class="cert-issuer">Ministry of MSME, Govt. of India · Oct 2022</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon" style="background:rgba(27,79,138,.08)">🎓</div>
+          <div>
+            <div class="cert-name">MBA / PGDM — Operations & Human Resources</div>
+            <div class="cert-issuer">IBMR Business School · CGPA 8.8 · 2022–2024</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon" style="background:rgba(13,79,44,.08)">🎓</div>
+          <div>
+            <div class="cert-name">B.Sc. — Agribusiness Management</div>
+            <div class="cert-issuer">Guru Kashi University · CGPA 8.9 · 2018–2022</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon" style="background:rgba(232,64,58,.08)">🏆</div>
+          <div>
+            <div class="cert-name">Best Employee — Division Two</div>
+            <div class="cert-issuer">Transport Corporation of India · 2024</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon" style="background:rgba(201,146,42,.08)">⭐</div>
+          <div>
+            <div class="cert-name">Most Innovative Employee of the Year</div>
+            <div class="cert-issuer">Verka Private Limited · 2021</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon" style="background:rgba(108,52,131,.08)">🌐</div>
+          <div>
+            <div class="cert-name">Languages</div>
+            <div class="cert-issuer">English (Professional) · Hindi (Native) · Telugu (Native)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Let's Connect</p>
+    <h2>Open to the right opportunity</h2>
+    <p class="section-intro">Whether it's a Business Analyst, SCM Officer, or Logistics & Marketing role — if you're looking for someone who brings rigour, energy, and impact, let's talk.</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-val">Gurugram, Haryana, India</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-1">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val"><a href="tel:+916304350955">+91 6304350955</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val"><a href="mailto:gaayathrebammidi10@gmail.com">gaayathrebammidi10@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="contact-icon">🔗</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-val"><a href="https://www.linkedin.com/in/gayatri-bammidi" target="_blank" rel="noopener">linkedin.com/in/gayatri-bammidi</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-box reveal reveal-delay-1">
+        <h3>Download My Resume</h3>
+        <p>Four tailored versions — each crafted for a specific role. Choose the one that matches the position you're hiring for.</p>
+        <div class="resume-options">
+          <div class="resume-opt">
+            <span class="ro-label">📊 Business Analyst Resume</span>
+            <span class="ro-arrow">↓</span>
+          </div>
+          <div class="resume-opt">
+            <span class="ro-label">🚚 Supply Chain Management Officer</span>
+            <span class="ro-arrow">↓</span>
+          </div>
+          <div class="resume-opt">
+            <span class="ro-label">🎯 Logistics & Marketing Professional</span>
+            <span class="ro-arrow">↓</span>
+          </div>
+          <div class="resume-opt">
+            <span class="ro-label">⭐ Universal (All Roles)</span>
+            <span class="ro-arrow">↓</span>
+          </div>
+        </div>
+        <p style="margin-top:14px;font-size:.78rem;color:rgba(255,255,255,.35)">
+          💡 Tip: Upload the resume files to your GitHub repo's root folder and update the download links in the HTML.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-name">Gayatri Bammidi</div>
+    <div class="footer-copy">© 2025 · Built with purpose, not templates.</div>
+    <div class="footer-links">
+      <a href="mailto:gaayathrebammidi10@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/gayatri-bammidi" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Scroll reveal ─────────────────────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Nav active state ──────────────────────────────────────────────────────
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--accent)';
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => navObserver.observe(s));
+
+  // ── Smooth nav shadow on scroll ───────────────────────────────────────────
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(15,17,23,.08)' : '';
+  });
+
+  // ── Counter animation ─────────────────────────────────────────────────────
+  function animateCounter(el, target, suffix, duration = 1800) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = (Number.isInteger(target) ? Math.floor(start) : start.toFixed(1)) + suffix;
+      if (start >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const bigs = e.target.querySelectorAll('.stat-big');
+        bigs.forEach(b => {
+          const txt = b.textContent;
+          const num = parseFloat(txt);
+          const suffix = txt.replace(/[\d.]/g, '');
+          if (!isNaN(num)) animateCounter(b, num, suffix);
+        });
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsSection = document.getElementById('stats');
+  if (statsSection) statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
